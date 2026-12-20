@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="GRAU 34: Online kapalı beta testine katıl.">
+  <title>GRAU 34: Online — Beta Test</title>
+  <style>
+    :root {
+      --bg:#080a10; --panel:rgba(18,22,34,.78); --line:rgba(255,255,255,.10);
+      --muted:#aab2c3; --white:#f7f8fc; --blue:#397bff; --cyan:#41d8ff;
+      --purple:#8b5cf6; --radius:25px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--white); background:var(--bg);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background-image:radial-gradient(ellipse at 12% 0%,rgba(42,111,255,.22),transparent 36%),
+                       radial-gradient(ellipse at 90% 18%,rgba(127,65,255,.17),transparent 32%);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:25px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px}
+    .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--blue),var(--purple));font-style:italic;font-size:17px;
+      box-shadow:0 8px 28px #397bff55}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700;margin-top:2px}
+    .status{border:1px solid #47d5a655;color:#7ce8c0;background:#47d5a612;border-radius:99px;padding:9px 13px;font-size:11px;font-weight:800;letter-spacing:1px}
+    .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:32px;min-height:470px;
+      display:flex;align-items:flex-end;background:#111827}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,15,.92),rgba(5,8,15,.55) 48%,rgba(5,8,15,.05)),
+      linear-gradient(0deg,rgba(5,8,15,.75),transparent 55%),url("assets/grau34-wheelie.webp") center 48%/cover}
+    .hero-content{position:relative;z-index:1;padding:clamp(28px,6vw,62px);max-width:660px}
+    .eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;color:#9fc2ff;text-transform:uppercase}
+    h1{font-size:clamp(42px,8vw,78px);line-height:.94;letter-spacing:-4px;margin:17px 0 18px;font-weight:1000}
+    h1 span{display:block;background:linear-gradient(90deg,#fff,#9fc4ff 60%,#b79aff);background-clip:text;color:transparent}
+    .lead{font-size:16px;line-height:1.7;color:#d1d7e4;max-width:510px;margin:0 0 27px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:15px 20px;border-radius:14px;text-decoration:none;font-weight:850;font-size:14px;transition:.2s;border:1px solid transparent}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:linear-gradient(110deg,#2875ff,#7447e8);box-shadow:0 10px 28px #397bff40}
+    .secondary{background:#ffffff12;border-color:#ffffff25;backdrop-filter:blur(12px)}
+    .note{font-size:12px;color:#c2cada;margin-top:15px}
+    section{padding:66px 0}
+    .section-head{text-align:center;margin-bottom:28px}
+    .section-head .eyebrow{color:#9eafff}
+    h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.4px;margin:10px 0}
+    .section-head p{color:var(--muted);margin:0;line-height:1.6}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(18px)}
+    .num{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#397bff22;color:#9fc2ff;font-weight:900;margin-bottom:17px}
+    .step h3{margin:0 0 9px;font-size:17px}
+    .step p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+    .step a{color:#9fc2ff;font-weight:800;text-decoration:none}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+    .feature img{width:100%;display:block;border-radius:25px;border:1px solid var(--line);box-shadow:0 25px 65px #0008}
+    .feature-copy p{color:var(--muted);line-height:1.8}
+    .coming{display:inline-flex;align-items:center;gap:8px;border:1px solid #8b5cf655;background:#8b5cf615;color:#c7b5ff;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:900;letter-spacing:1px}
+    .feedback{border:1px solid var(--line);border-radius:25px;padding:30px;text-align:center;background:linear-gradient(135deg,#151c2b,#111321)}
+    .feedback p{color:var(--muted);line-height:1.6}
+    footer{padding:25px 0 40px;text-align:center;color:#778196;font-size:12px}
+    @media(max-width:760px){
+      .hero{min-height:530px}.hero:before{background:linear-gradient(0deg,rgba(5,8,15,.96),rgba(5,8,15,.55) 62%,rgba(5,8,15,.12)),url("assets/grau34-wheelie.webp") 54% center/cover}
+      .steps{grid-template-columns:1fr}.feature{grid-template-columns:1fr}section{padding:48px 0}
+      h1{letter-spacing:-2.5px}.status{font-size:9px;padding:8px 10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="mark">34</div><div>GRAU 34<small>ONLINE · BETA PROGRAM</small></div></div>
+      <div class="status">● CLOSED BETA</div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Sürüşe hazır mısın?</div>
+          <h1>GRAU 34:<span>ONLINE</span></h1>
+          <p class="lead">GRAU 34: Online'ın kapalı beta testine katıl. Oyunu erkenden dene, deneyimini paylaş ve gelişmesine katkıda bulun.</p>
+          <div class="actions">
+            <!-- Play Console test bağlantısını hazır olduğunda aşağıdaki href alanına ekle. -->
+            <a class="btn primary" href="#katil">Beta testine katıl <span>↗</span></a>
+            <a class="btn secondary" href="#adimlar">Nasıl katılırım?</a>
+          </div>
+          <div class="note">Not: Online çok oyunculu özellik şu anda geliştirme aşamasında ve yakında gelecek.</div>
+        </div>
+      </div>
+
+      <section id="adimlar">
+        <div class="section-head">
+          <div class="eyebrow">3 kolay adım</div>
+          <h2>Beta testine nasıl katılırsın?</h2>
+          <p>Katılım için Google hesabınla aşağıdaki adımları tamamla.</p>
+        </div>
+        <div class="steps" id="katil">
+          <article class="step">
+            <div class="num">01</div>
+            <h3>Google test grubuna katıl</h3>
+            <p>Önce Google Groups üzerinden beta test grubuna katıl. Katılımın Google hesabınla yapılmalı.</p>
+            <p style="margin-top:16px"><a href="https://groups.google.com/g/grau-34-beta-testers" target="_blank" rel="noopener">Google grubuna git ↗</a></p>
+          </article>
+          <article class="step">
+            <div class="num">02</div>
+            <h3>Test programını onayla</h3>
+            <p>Gruba katıldıktan sonra Play Store test bağlantısını aç ve “Test kullanıcısı ol” adımını onayla.</p>
+            <p style="margin-top:16px"><a href="#" onclick="alert('Play Store test bağlantısı henüz eklenmedi. Test sürümü yayınlandığında bağlantı burada olacak.');return false;">Test bağlantısı yakında ↗</a></p>
+          </article>
+          <article class="step">
+            <div class="num">03</div>
+            <h3>Oyunu indir ve dene</h3>
+            <p>Test onayından sonra Google Play'deki indirme sayfasını aç. Oyunu yükle ve geri bildirimlerini bizimle paylaş.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature">
+        <div><img src="assets/grau34-character.webp" alt="GRAU 34 oyunundan karakter, motosiklet ve otomobil görüntüsü"></div>
+        <div class="feature-copy">
+          <div class="eyebrow">Topluluğun parçası ol</div>
+          <h2>Geri bildirimin önemli.</h2>
+          <p>Bulduğun hataları, performans sorunlarını veya geliştirme önerilerini bizimle paylaş. Beta sürecinde gelen geri bildirimler oyunun geliştirilmesine yardımcı olacak.</p>
+          <span class="coming">✦ ONLINE MULTIPLAYER · COMING SOON</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="feedback">
+          <div class="eyebrow">Bize ulaş</div>
+          <h2>Bir sorun mu buldun?</h2>
+          <p>Hata ve önerilerini geliştirici ekibine ilet. İletişim bağlantısı yakında eklenecek.</p>
+          <!-- Instagram hesabın belli olduğunda buraya profil bağlantısı eklenebilir. -->
+        </div>
+      </section>
+    </main>
+    <footer>© 2026 GRAU 34: Online · Beta Test Programı</footer>
+  </div>
+</body>
+</html>
